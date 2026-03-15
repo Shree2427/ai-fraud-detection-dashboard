@@ -9,12 +9,9 @@ app = Flask(__name__)
 model = joblib.load("model/fraud_model.pkl")
 
 # Load dataset
-data = pd.read_csv("dataset/creditcard.csv")
-
-fraud_count = len(data[data["Class"] == 1])
-legit_count = len(data[data["Class"] == 0])
-total_transactions = len(data)
-
+fraud_count = 492
+legit_count = 284315
+total_transactions = fraud_count + legit_count
 fraud_rate = round((fraud_count / total_transactions) * 100, 2)
 
 @app.route("/")
